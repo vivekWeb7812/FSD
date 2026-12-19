@@ -1,0 +1,64 @@
+Q 1)
+const fs=require('fs').promises;
+async function readFiles(){
+try{
+const[data1,data2]=await Promise.all([
+fs.readFile('file1.txt','utf8'),
+fs.readFile('file2.txt','utf8')
+]);
+console.log('contents of file1.txt:\n', data1);
+console.log('contents of file2.txt:\n', data2);
+}catch(err){
+console.error('Error reading files:', err);
+}
+}
+readFiles();
+
+Q 2)
+const express = require('express');
+const app = express();
+
+app.use(express.json());
+
+// Store users
+let users = [];
+
+// CREATE operation - Add a new user
+app.post('/users', (req, res) => {
+    const user = {
+        id: users.length + 1,
+        name: req.body.name,
+        email: req.body.email
+    };
+
+    users.push(user);
+
+    res.status(201).json({
+        message: "User created successfully",
+        user: user
+    });
+});
+
+// READ operation - Get all users
+app.get('/users', (req, res) => {
+    res.json(users);
+});
+
+// READ operation - Get user by ID
+app.get('/users/:id', (req, res) => {
+    const id = parseInt(req.params.id);
+    const user = users.find(u => u.id === id);
+
+    if (!user) {
+        return res.status(404).json({
+            message: "User not found"
+        });
+    }
+
+    res.json(user);
+});
+
+// Start server
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});

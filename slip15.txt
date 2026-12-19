@@ -1,0 +1,65 @@
+Q 1)
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  template: `
+    <h2>Employee Details</h2>
+    <p>{{ emp?.name }} - {{ emp?.salary }}</p>
+  `
+})
+export class AppComponent {
+
+  employees = [
+    { id: 1, name: 'Amit', salary: 20000 },
+    { id: 2, name: 'Rahul', salary: 30000 },
+    { id: 3, name: 'Sneha', salary: 25000 }
+  ];
+
+  emp = this.employees.find(e => e.salary > 25000);
+}
+
+//javascript
+const employees = [
+    {id: 1, name: "Rahul", salary: 20000},
+    {id: 2, name: "Priya", salary: 30000},
+    {id: 3, name: "Amit", salary: 25000},
+    {id: 4, name: "Sneha", salary: 40000}
+];
+
+const highsalary = employees.find(emp => emp.salary > 25000);
+
+if(highsalary){
+    console.log("Employee with salary > 25000 found:", highsalary);
+}else{
+    console.log("No employee with salary > 25000 found");
+}
+
+Q 2)
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule],
+  template: `
+    <h2>Students who got 85%</h2>
+    <p *ngFor="let name of students">{{ name }}</p>
+  `
+})
+export class AppComponent {
+
+  data = [
+    { name: 'Amit', marks: 85 },
+    { name: 'Rahul', marks: 70 },
+    { name: 'Sneha', marks: 85 },
+    { name: 'Priya', marks: 90 }
+  ];
+
+  students = this.data
+    .filter(s => s.marks === 85)
+    .map(s => s.name);
+}
+

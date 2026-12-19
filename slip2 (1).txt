@@ -1,0 +1,98 @@
+Q 1)
+<!DOCTYPE html>
+<html ng-app="bankApp">
+<head>
+<meta charset="utf-8">
+<title>bank details with Anugular js </title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js">
+</script>
+</head>
+<body ng-controller="BankController">
+<h2>bank details</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+<thead>
+<tr>
+<th>bank name</th>
+<th>MICR Code</th>
+<th>IFSC code</th>
+<th>address</th>
+</tr>
+</thead>
+<tbody>
+  <tr ng-repeat="bank in banks">
+  <td>{{bank.name}}</td>
+  <td>{{bank.micr}}</td>
+  <td>{{bank.ifsc}}</td>
+  <td>{{bank.address}}</td>
+</tr>
+</tbody>
+</table>
+<script>
+  angular.module('bankApp',[])
+  .controller('BankController',function($scope){
+   $scope.banks=[
+   {name:"State bank of india", micr:"40000020004", ifsc:"SBI000490", address:"mumbai"},
+   {name:"bank of india", micr:"40000020804", ifsc:"BOI000490", address:"nashik"},
+   {name:"ICIC bank", micr:"4000037804", ifsc:"ICIC000490", address:"pune"}
+   ];
+   });
+   </script>
+   </body>
+   </html>
+   
+
+Q 2)
+app.component.ts
+import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule],
+  template: `
+    <h2>User List</h2>
+    <p *ngFor="let user of users">{{ user.name }}</p>
+  `
+})
+export class AppComponent implements OnInit {
+
+  users: any[] = [];
+
+  constructor(private http: HttpClient) {}
+
+  ngOnInit() {
+    this.http.get<any[]>('https://jsonplaceholder.typicode.com/users')
+      .subscribe(data => {
+        this.users = data;
+      });
+  }
+}
+
+app.config.ts
+import { provideHttpClient } from '@angular/common/http';
+
+export const appConfig = {
+  providers: [provideHttpClient()]
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,87 @@
+Q 1)
+<!DOCTYPE html>
+<html ng-app="bankApp">
+<head>
+<meta charset="utf-8">
+<title>bank details with Anugular js </title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js">
+</script>
+</head>
+<body ng-controller="BankController">
+<h2>bank details</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+<thead>
+<tr>
+<th>bank name</th>
+<th>MICR Code</th>
+<th>IFSC code</th>
+<th>address</th>
+</tr>
+</thead>
+<tbody>
+  <tr ng-repeat="bank in banks">
+  <td>{{bank.name}}</td>
+  <td>{{bank.micr}}</td>
+  <td>{{bank.ifsc}}</td>
+  <td>{{bank.address}}</td>
+</tr>
+</tbody>
+</table>
+<script>
+  angular.module('bankApp',[])
+  .controller('BankController',function($scope){
+   $scope.banks=[
+   {name:"State bank of india", micr:"40000020004", ifsc:"SBI000490", address:"mumbai"},
+   {name:"bank of india", micr:"40000020804", ifsc:"BOI000490", address:"nashik"},
+   {name:"ICIC bank", micr:"4000037804", ifsc:"ICIC000490", address:"pune"}
+   ];
+   });
+   </script>
+   </body>
+   </html>
+   
+Q 2)
+const express = require('express');
+const app = express();
+
+app.use(express.json());
+
+let users = [];
+
+// Create User
+app.post('/users', (req, res) => {
+    const user = {
+        id: users.length + 1,
+        name: req.body.name,
+        email: req.body.email
+    };
+
+    users.push(user);
+
+    res.json({
+        message: "User created successfully",
+        user: user
+    });
+});
+
+// Start server
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

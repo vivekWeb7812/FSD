@@ -1,0 +1,39 @@
+Q 1)
+<!DOCTYPE html>
+<html ng-app>
+<head>
+<meta charset="utf-8">
+<title>Game list with angularjs</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js">
+</script>
+</head>
+<body ng-init="games=['football','chess','cricket','tennis'];
+showList=false;title='click to show game list'">
+<h2 ng-bind="title"></h2>
+<button ng-click="showList=!showList">
+show/hide games
+</button>
+<ul ng-show="showList">
+<li ng-repeat="game in games">{{game}}</li>
+</ul>
+</body>
+</html>
+
+Q 2)
+const companies=[
+{id:1,name:"techcrop",workforce:25},
+{id:2,name:"bizsolutions",workforce:40},
+{id:2,name:"itsolution",workforce:18},
+{id:3,name:"megatech",workforce:10},
+];
+const largecompany=companies.find(company=>company.workforce>30);
+if(largecompany){
+console.log("company with workforce>30 found:", largecompany);
+}else{
+console.log("no company with workforce>30 found");
+}
+
+
+
+
+

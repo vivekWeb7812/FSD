@@ -1,0 +1,36 @@
+Q 1)
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  template: `
+    <h2>Enter Your Name</h2>
+
+    <input #name type="text" placeholder="Enter name">
+    <button (click)="display(name.value)">Submit</button>
+
+    <h3>{{ username }}</h3>
+  `
+})
+export class AppComponent {
+  username = '';
+
+  display(name: string) {
+    this.username = name;
+  }
+}
+
+
+
+Q 2)
+const http = require('http');
+
+const server = http.createServer((req, res) => {
+    res.write('Hello! Welcome to my Node.js server');
+    res.end();
+});
+
+server.listen(3000, () => {
+    console.log('Server is running on port 3000');
+});

@@ -1,0 +1,49 @@
+Q 1)
+<!DOCTYPE html>
+<html ng-app>
+<head>
+<meta charset="utf-8">
+<title>Anugular js addition Example</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js">
+</script>
+</head>
+<body ng-init="num1=0;num2=0;result=0;showResult=false">
+<h2>Addition of Two number</h2>
+<p>
+number 1:<input type="number" ng-model="num1">
+</p>
+<p>
+number 2:<input type="number" ng-model="num2">
+</p>
+<p>
+<button
+  ng-click="result=num1+num2;showResult=true"
+  ng-disabled="num1==null||num2==null"
+  Add numbers
+  </button>
+  </p>
+  <div ng-show="showResult">
+  <h3>Result:</h3>
+  <p><strong ng-bind="result"></strong></p>
+  </div>
+  </body>
+  </html>
+  
+  
+
+Q 2)
+const fs=require('fs').promises;
+async function readFiles(){
+try{
+const[data1,data2]=await Promise.all([
+fs.readFile('file1.txt','utf8'),
+fs.readFile('file2.txt','utf8')
+]);
+console.log('contents of file1.txt:\n', data1);
+console.log('contents of file2.txt:\n', data2);
+}catch(err){
+console.error('Error reading files:', err);
+}
+}
+readFiles();
+

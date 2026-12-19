@@ -1,0 +1,55 @@
+Q 1)
+const express = require('express');
+const app = express();
+
+app.use(express.json());
+
+let movies = [];
+
+// Create Movie
+app.post('/movies', (req, res) => {
+    const movie = {
+        id: movies.length + 1,
+        name: req.body.name,
+        director: req.body.director
+    };
+
+    movies.push(movie);
+
+    res.json({
+        message: "Movie created successfully",
+        movie: movie
+    });
+});
+
+// Start server
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});
+
+
+Q 2)
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule],
+  template: `
+    <h2>Basketball Students</h2>
+    <p *ngFor="let name of players">{{ name }}</p>
+  `
+})
+export class AppComponent {
+
+  students = [
+    { name: 'Amit', game: 'Basketball' },
+    { name: 'Rahul', game: 'Cricket' },
+    { name: 'Sneha', game: 'Basketball' }
+  ];
+
+  players = this.students
+    .filter(s => s.game === 'Basketball')
+    .map(s => s.name);
+}
