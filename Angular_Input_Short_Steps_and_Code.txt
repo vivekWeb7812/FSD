@@ -1,0 +1,96 @@
+STEP 1: CREATE ANGULAR PROJECT
+Open Ubuntu Terminal and run:
+
+npm install -g @angular/cli
+ng new my-app
+cd my-app
+
+STEP 2: CREATE CHILD COMPONENT
+ng generate component display-data
+
+STEP 3: FOLDER STRUCTURE
+my-app/
+└── src/
+    └── app/
+        ├── display-data/
+        │   ├── display-data.ts
+        │   ├── display-data.html
+        │   └── display-data.css
+        ├── app.ts
+        ├── app.html
+        └── app.css
+
+STEP 4: CHILD COMPONENT CODE
+
+File: src/app/display-data/display-data.ts
+
+import { Component, Input } from '@angular/core';
+
+@Component({
+  selector: 'app-display-data',
+  imports: [],
+  templateUrl: './display-data.html',
+  styleUrl: './display-data.css'
+})
+export class DisplayData {
+  @Input() data: string = '';
+}
+
+File: src/app/display-data/display-data.html
+
+<h2>{{ data }}</h2>
+
+File: src/app/display-data/display-data.css
+
+h2 {
+  color: blue;
+  text-align: center;
+}
+
+STEP 5: PARENT COMPONENT CODE
+
+File: src/app/app.ts
+
+import { Component } from '@angular/core';
+import { DisplayData } from './display-data/display-data';
+
+@Component({
+  selector: 'app-root',
+  imports: [DisplayData],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  title = 'my-app';
+}
+
+File: src/app/app.html
+
+<h1>My Angular App</h1>
+
+<app-display-data [data]="'Hello from Angular!'"></app-display-data>
+
+File: src/app/app.css
+
+h1 {
+  text-align: center;
+}
+
+STEP 6: RUN THE APPLICATION
+
+In Terminal, make sure you are inside the my-app folder and run:
+
+ng serve
+
+STEP 7: OPEN THE BROWSER
+
+Open:
+
+http://localhost:4200
+
+STEP 8: EXPECTED OUTPUT
+
+My Angular App
+
+Hello from Angular!
+.
